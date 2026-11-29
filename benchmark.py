@@ -86,8 +86,9 @@ def main():
                 write_csv(OUT / "summary.csv", summaries)
     run(OUT / "sequential", 31, branches=1, snapshots=True)
     run(OUT / "merge-example", 31, merge_threshold=0.84)
-    run(OUT / "final", 31, branches=4, population=80, generations=400, checkpoint=50,
-        polygons=24, size=128, snapshots=True)
+    run(OUT / "final", 31, branches=4, population=80, generations=1000, checkpoint=100,
+        polygons=32, size=128, snapshots=True)
+    (OUT / "final" / "result.png").write_bytes((OUT / "final" / "best.png").read_bytes())
     (OUT / "environment.txt").write_text(
         f"Logical processors: {os.cpu_count()}\n" + subprocess.run(
             ["java", "-version"], capture_output=True, text=True, check=True).stderr, encoding="utf-8")

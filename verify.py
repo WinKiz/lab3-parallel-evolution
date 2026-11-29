@@ -52,6 +52,8 @@ def main():
                 assert history == baseline
     for folder in ("sequential", "merge-example", "final"):
         verify_image(RESULTS / folder)
+    final = RESULTS / "final"
+    assert (final / "best.png").read_bytes() == (final / "result.png").read_bytes()
     assert int(rows(RESULTS / "merge-example" / "run.csv")[0]["merges"]) > 0
     measurements = rows(RESULTS / "benchmark.csv")
     for row in measurements:

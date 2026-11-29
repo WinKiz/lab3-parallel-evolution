@@ -1,0 +1,4 @@
+generation,branch_a,branch_b,similarity,merged
+20,0,1,0.889122639797,true
+20,0,2,0.896758691903,true
+20,0,3,0.868626883624,true

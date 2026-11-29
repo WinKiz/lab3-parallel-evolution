@@ -1,0 +1,5 @@
+generation,active_branches,global_fitness,best_generation,best_branch,migrants,merges
+20,4,0.897437817720,20,2,3,0
+40,4,0.917249909223,40,0,3,0
+60,4,0.926732139615,60,2,3,0
+80,4,0.932164578794,79,0,3,0

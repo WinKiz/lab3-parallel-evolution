@@ -35,6 +35,7 @@ def chart(rows, metric, title, axis, filename, places):
         points.append((x, y))
         draw.text((x, bottom + 15), row["variant"], anchor="mt", fill=ink, font=label_font)
         draw.text((x, y - 11), f"{value:.{places}f}", anchor="mb", fill=blue, font=label_font)
+    draw.text((right, 478), "Шаг по горизонтали — удвоение", anchor="rb", fill=ink, font=label_font)
     draw.line(points, fill=blue, width=3)
     for x, y in points:
         draw.ellipse((x - 4, y - 4, x + 4, y + 4), fill=blue)

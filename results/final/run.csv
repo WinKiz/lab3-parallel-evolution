@@ -1,0 +1,2 @@
+branches,population,generations,checkpoint,polygons,seed,width,height,evaluation,threads,migration,merge_threshold,seconds,initial_fitness,best_fitness,best_generation,best_branch,migrants,merges
+4,80,1000,100,32,31,128,128,SEQ,7,true,0.0000,57.951082,0.843818215763,0.969162087035,1000,1,30,0

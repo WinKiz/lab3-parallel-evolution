@@ -111,7 +111,8 @@ public final class Main {
                 "generation,active_branches,global_fitness,best_generation,best_branch,migrants,merges\n"
                 + String.join("\n", checkpoints) + "\n");
         Files.writeString(settings.output.resolve("similarity.csv"),
-                "generation,branch_a,branch_b,similarity,merged\n" + String.join("\n", similarities) + "\n");
+                "generation,branch_a,branch_b,similarity,merged\n"
+                + (similarities.isEmpty() ? "" : String.join("\n", similarities) + "\n"));
         String csv = "branches,population,generations,checkpoint,polygons,seed,width,height,evaluation,"
                 + "threads,migration,merge_threshold,seconds,initial_fitness,best_fitness,best_generation,best_branch,migrants,merges\n";
         String row = "%d,%d,%d,%d,%d,%d,%d,%d,%s,%d,%b,%.4f,%.6f,%.12f,%.12f,%d,%d,%d,%d".formatted(
