@@ -1,4 +1,5 @@
 .idea/
 *.iml
 build/
+results/manual/
 __pycache__/

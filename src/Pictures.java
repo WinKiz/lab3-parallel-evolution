@@ -15,10 +15,13 @@ record Individual(List<Triangle> polygons) {
     }
 }
 
+// Рисуем особей и считаем сходство картинок.
 final class Pictures {
     private final int width;
     private final int height;
+    // Цвета эталона читаем один раз.
     private final int[] targetPixels;
+    // У каждого потока свой холст для оценки.
     private final ThreadLocal<BufferedImage> buffers;
 
     Pictures(BufferedImage target) {
@@ -35,6 +38,7 @@ final class Pictures {
         return new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
     }
 
+    // Читаем эталон и при необходимости масштабируем.
     static BufferedImage load(Path path, int size) throws IOException {
         BufferedImage original = ImageIO.read(path.toFile());
         if (original == null) throw new IOException("Cannot read image: " + path);
@@ -50,12 +54,14 @@ final class Pictures {
         return resized;
     }
 
+    // Создаём отдельную картинку для записи или сравнения.
     BufferedImage render(Individual individual) {
         BufferedImage result = newImage();
         draw(individual, result);
         return result;
     }
 
+    // Рисуем полупрозрачные треугольники поверх белого фона.
     private void draw(Individual individual, BufferedImage result) {
         Graphics2D graphics = result.createGraphics();
         graphics.setColor(Color.WHITE);
@@ -71,12 +77,14 @@ final class Pictures {
         graphics.dispose();
     }
 
+    // Сравниваем рисунок с эталоном.
     double fitness(Individual individual) {
         BufferedImage buffer = buffers.get();
         draw(individual, buffer);
         return similarity(pixels(buffer), targetPixels);
     }
 
+    // Сравниваем две готовые картинки.
     double similarity(BufferedImage first, BufferedImage second) {
         return similarity(pixels(first), pixels(second));
     }
@@ -85,6 +93,7 @@ final class Pictures {
         return ((DataBufferInt) image.getRaster().getDataBuffer()).getData();
     }
 
+    // Суммируем расхождения RGB и переводим их в оценку от 0 до 1.
     private static double similarity(int[] first, int[] second) {
         long error = 0;
         for (int i = 0; i < first.length; i++) {
@@ -97,6 +106,7 @@ final class Pictures {
         return 1 - error / (765.0 * first.length);
     }
 
+    // Записываем готовое изображение в PNG.
     static void save(BufferedImage image, Path path) throws IOException {
         if (!ImageIO.write(image, "png", path.toFile())) throw new IOException("PNG writer unavailable");
     }
